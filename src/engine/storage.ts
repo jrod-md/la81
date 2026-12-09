@@ -100,6 +100,42 @@ export function clearState(storage?: StorageLike | null): boolean {
   if (!store) return false;
   try {
     store.removeItem(STORAGE_KEY);
+    store.removeItem(PAPELES_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Datos del negocio para los papeles (nombre, contacto). También se quedan solo en este dispositivo. */
+export const PAPELES_KEY = 'la81:papeles:v1';
+
+export interface DatosGuardados {
+  nombre: string;
+  contacto: string;
+  para: string;
+}
+
+export function loadDatos(storage?: StorageLike | null): DatosGuardados | null {
+  const store = resolveStorage(storage);
+  if (!store) return null;
+  try {
+    const raw = store.getItem(PAPELES_KEY);
+    if (raw === null) return null;
+    const v: unknown = JSON.parse(raw);
+    if (!isPlainObject(v)) return null;
+    const str = (x: unknown) => (typeof x === 'string' ? x.slice(0, 200) : '');
+    return { nombre: str(v.nombre), contacto: str(v.contacto), para: str(v.para) };
+  } catch {
+    return null;
+  }
+}
+
+export function saveDatos(datos: DatosGuardados, storage?: StorageLike | null): boolean {
+  const store = resolveStorage(storage);
+  if (!store) return false;
+  try {
+    store.setItem(PAPELES_KEY, JSON.stringify(datos));
     return true;
   } catch {
     return false;

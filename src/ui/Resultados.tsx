@@ -5,6 +5,7 @@ import { buildScene, featuresFromProfile } from '../drawing/scene';
 import type { AreaId, Level } from '../engine/types';
 import type { AppState } from './useAppState';
 import { EFFORT_LABEL } from './labels';
+import { Papeles } from './Papeles';
 import { Reporte } from './Reporte';
 import { LevelMark, LevelTag, RefList, ScreenTitle, useResults } from './parts';
 
@@ -196,6 +197,8 @@ export function Resultados({ app }: { app: AppState }) {
           )}
         </section>
       )}
+
+      <Papeles profile={app.profile} />
 
       {results.strengths.length > 0 && (
         <section className="strengths" aria-labelledby="h-strengths">
