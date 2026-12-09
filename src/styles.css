@@ -735,6 +735,153 @@ ul {
   max-width: 60ch;
 }
 
+/* ── Fin del día: el negocio entero es la portada de los resultados ── */
+.finale {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+.finale .display--results {
+  margin-top: 0.9rem;
+}
+.finale__plate {
+  margin-inline: calc(var(--gutter) * -1);
+  min-width: 0;
+}
+.finale__plate .plan {
+  width: 100%;
+  height: auto;
+  max-height: 72svh;
+}
+.finale__plate figcaption {
+  margin-inline: var(--gutter);
+  min-height: 2.75rem;
+  align-items: center;
+}
+.finale__foot {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+.finale__foot .counts {
+  display: grid;
+  gap: 0.35rem;
+}
+/* Los puntos del dibujo llegan uno a uno cuando la cámara termina de alejarse. */
+.finale__plate .plan .co,
+.finale__plate .plan .rx {
+  animation: la81-rise 0.7s var(--ease) both;
+  animation-delay: calc(1.05s + var(--d, 0) * 70ms);
+}
+@keyframes la81-rise {
+  from {
+    opacity: 0;
+  }
+}
+
+.areas {
+  padding-block: 2.5rem 1rem;
+}
+.areas__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  border-left: 1px solid var(--hair);
+}
+.area {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-content: start;
+  gap: 0.25rem 0.6rem;
+  padding: 1rem 1rem 1.1rem;
+  border-right: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  transition: background 0.2s;
+}
+.area.hot {
+  background: var(--hl-soft);
+}
+.area > :not(.area__n) {
+  grid-column: 2;
+  justify-self: start;
+}
+.area__n {
+  grid-row: span 4;
+  font: 400 1.6rem/1 var(--display);
+}
+.area__t {
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.area__place {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.area .lvl {
+  margin-top: 0.3rem;
+}
+.area__deep {
+  position: relative;
+  z-index: 1;
+  min-height: 2.75rem;
+  padding: 0;
+  font-size: 0.875rem;
+}
+@media (max-width: 47.99rem) {
+  /* Dos columnas: las ocho áreas caben en poco más de una pantalla. */
+  .areas__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .area {
+    grid-template-columns: 1.4rem 1fr;
+    gap: 0.15rem 0.4rem;
+    padding: 0.8rem 0.6rem 0.4rem;
+  }
+  .area__n {
+    font-size: 1.25rem;
+  }
+  .area__t {
+    font-size: 0.9375rem;
+  }
+  .area__place {
+    font-size: 0.8125rem;
+  }
+}
+@media (min-width: 64rem) {
+  .finale {
+    grid-template-columns: minmax(19rem, 27rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0 2.5rem;
+    min-height: calc(100svh - 5rem);
+    padding-bottom: 1.5rem;
+  }
+  .finale__head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .finale__foot {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+  }
+  .finale__plate {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-inline: 0 calc(var(--gutter) * -1);
+  }
+  .finale__plate .plan {
+    max-height: calc(100svh - 9rem);
+  }
+  .finale .display--results {
+    font-size: clamp(2.75rem, 4.4vw, 4.5rem);
+  }
+}
+
 /* ── Tus papeles: letreros y mensaje listos para usar ── */
 .papeles {
   padding-top: 3rem;
@@ -2082,10 +2229,6 @@ ul {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
-.manana__empty {
-  font-weight: 600;
-  color: var(--ink-2);
-}
 .manana__toggle {
   min-height: 2.75rem;
   padding: 0 0.9rem;
@@ -2120,10 +2263,6 @@ ul {
   font-weight: 600;
   line-height: 1.35;
   animation: la81-card 0.45s var(--ease) both;
-}
-.manana__none {
-  font-size: 0.875rem;
-  color: var(--ink-2);
 }
 /* Angosto: la página se desplaza y el botón de seguir queda siempre a mano. */
 @media (max-width: 54.99rem) {
@@ -2183,6 +2322,31 @@ ul {
   }
   .fx__hint {
     display: none;
+  }
+  /* Recorrido en teléfono: la tarjeta lleva solo lo esencial y el dibujo gana alto.
+     Las fuentes de cada punto siguen en «Detalle y fuentes» de los resultados y en el reporte. */
+  .room--day .dock__q {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .room--day .acts {
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+  }
+  .room--day .act {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .room--day .fx .refs {
+    display: none;
+  }
+  .room--day .fx__t {
+    font-size: 0.9375rem;
+    line-height: 1.4;
   }
   .dock__foot {
     padding-top: 0.6rem;
@@ -2346,7 +2510,7 @@ ul {
     border-radius: 0.85rem;
     font-size: 1.05rem;
   }
-  .manana__tally > span:not(.manana__empty) {
+  .manana__tally > span {
     display: grid;
     grid-template-columns: auto 1fr;
     column-gap: 0.3rem;
@@ -2357,10 +2521,6 @@ ul {
     font-size: 0.6875rem;
     font-weight: 600;
     color: var(--ink-2);
-  }
-  .manana__empty {
-    grid-column: 1 / -1;
-    font-size: 0.875rem;
   }
   .room__stage::after {
     height: 10rem;

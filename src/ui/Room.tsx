@@ -78,7 +78,7 @@ export function closeView(scene: Scene, area: AreaId, g: RoomGeo, wide: boolean)
   const upp = wide ? (0.68 * vb[3]) / band : (0.6 * vb[2]) / g.w;
   const c = scene.callouts.find((x) => x.area === area);
   if (!c) return { view: fitView(vb, g), anchor: null };
-  const ax = wide ? g.w * 0.4 : g.w / 2;
-  const ay = wide ? g.top + band * 0.74 : g.top + band * 0.62;
+  const ax = wide ? g.w * 0.3 : g.w / 2;
+  const ay = wide ? g.top + band * 0.68 : g.top + band * 0.62;
   return { view: [c.anchor.x - ax * upp, c.anchor.y - ay * upp, g.w * upp, g.h * upp], anchor: { x: ax, y: ay } };
 }
