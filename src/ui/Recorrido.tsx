@@ -92,8 +92,11 @@ export function Recorrido({ app, scene, statuses, index, deepArea }: Props) {
   );
 
   const anchor = framing?.anchor;
-  const bubbleW = geo ? Math.min(460, geo.w - 32) : 0;
-  const bubbleX = anchor && geo ? Math.min(Math.max(anchor.x, bubbleW / 2 + 16), geo.w - bubbleW / 2 - 16) : 0;
+  // El globo va arriba y a la derecha del lugar: el objeto del que se habla queda a la vista.
+  const bubbleW = geo ? Math.min(440, geo.w * 0.34) : 0;
+  const bubbleL = anchor && geo ? Math.min(anchor.x + 72, geo.w - bubbleW - 300) : 0;
+  const bubbleX = bubbleL + bubbleW / 2;
+  const lift = 64;
 
   return (
     <section className={`room room--day${wide ? ' room--wide' : ''}`} data-parte={hora?.parte ?? 'mediodia'} aria-label={deepArea ? 'Profundizar' : 'Un día en tu negocio'}>
@@ -104,10 +107,10 @@ export function Recorrido({ app, scene, statuses, index, deepArea }: Props) {
         {wide && anchor && geo && (
           <>
             <svg key={`l-${q.id}`} className="day__lead" width={geo.w} height={geo.h} aria-hidden="true">
-              <path pathLength={1} d={`M${bubbleX.toFixed(1)} ${(anchor.y - 34).toFixed(1)}L${anchor.x.toFixed(1)} ${anchor.y.toFixed(1)}`} />
+              <path pathLength={1} d={`M${(bubbleL + 28).toFixed(1)} ${(anchor.y - lift).toFixed(1)}L${anchor.x.toFixed(1)} ${anchor.y.toFixed(1)}`} />
               <circle cx={anchor.x} cy={anchor.y} r={4} />
             </svg>
-            <div className="day__says" style={{ left: bubbleX, bottom: geo.h - anchor.y + 34, width: bubbleW }}>
+            <div className="day__says" style={{ left: bubbleX, bottom: geo.h - anchor.y + lift, width: bubbleW }}>
               {says}
             </div>
           </>
@@ -143,7 +146,7 @@ export function Recorrido({ app, scene, statuses, index, deepArea }: Props) {
       </div>
 
       <div className="room__dock" ref={dockRef}>
-        <Manana tally={tally} pendientes={pendientes} wide={wide} deep={!!deepArea} />
+        <Manana tally={tally} pendientes={pendientes} wide={wide} />
         <Dock key={`d-${q.id}`} app={app} q={q} escena={e} says={wide ? null : says} onNext={next} onBack={back} isLast={i === total - 1} deep={!!deepArea} />
       </div>
     </section>
@@ -151,32 +154,28 @@ export function Recorrido({ app, scene, statuses, index, deepArea }: Props) {
 }
 
 /** La cuenta del día y la lista para mañana, que crece con cada respuesta. */
-function Manana({ tally, pendientes, wide, deep }: { tally: Record<Level, number>; pendientes: Pendiente[]; wide: boolean; deep: boolean }) {
+function Manana({ tally, pendientes, wide }: { tally: Record<Level, number>; pendientes: Pendiente[]; wide: boolean }) {
   const [open, setOpen] = useState(false);
   const answered = tally.buena + tally.mejorable + tally.atender;
-  const showList = wide || open;
+  const showList = (wide && pendientes.length > 0) || open;
+  // Al empezar no hay nada que contar: el dibujo y la escena hablan solos.
+  if (answered === 0) return null;
   return (
     <aside className={`manana${wide ? ' manana--wide' : ''}`} aria-label="Lo que va del día">
       <div className="manana__head">
         <p className="manana__tally" aria-live="polite">
-          {answered === 0 ? (
-            <span className="manana__empty">{deep ? 'Aún sin respuestas' : 'El día recién empieza'}</span>
-          ) : (
-            <>
-              <span>
-                <LevelMark level="buena" /> {tally.buena}
-                <span className="manana__lbl"> bien</span>
-              </span>
-              <span>
-                <LevelMark level="mejorable" /> {tally.mejorable}
-                <span className="manana__lbl"> por mejorar</span>
-              </span>
-              <span>
-                <LevelMark level="atender" /> {tally.atender}
-                <span className="manana__lbl"> por atender</span>
-              </span>
-            </>
-          )}
+          <span>
+            <LevelMark level="buena" /> {tally.buena}
+            <span className="manana__lbl"> bien</span>
+          </span>
+          <span>
+            <LevelMark level="mejorable" /> {tally.mejorable}
+            <span className="manana__lbl"> por mejorar</span>
+          </span>
+          <span>
+            <LevelMark level="atender" /> {tally.atender}
+            <span className="manana__lbl"> por atender</span>
+          </span>
         </p>
         {!wide && pendientes.length > 0 && (
           <button type="button" className="manana__toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
@@ -187,9 +186,7 @@ function Manana({ tally, pendientes, wide, deep }: { tally: Record<Level, number
       {showList && (
         <div className="manana__list">
           {wide && <p className="manana__h">Para mañana</p>}
-          {pendientes.length === 0 ? (
-            wide && <p className="manana__none">Aquí se anota lo que conviene arreglar.</p>
-          ) : (
+          {pendientes.length === 0 ? null : (
             <ol>
               {pendientes.map((p) => (
                 <li key={p.id} data-s={p.level}>
