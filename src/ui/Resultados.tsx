@@ -215,7 +215,7 @@ export function Resultados({ app }: { app: AppState }) {
         </section>
       )}
 
-      <Papeles profile={app.profile} />
+      <Papeles profile={app.profile} answers={app.answers} />
 
       {results.strengths.length > 0 && (
         <section className="strengths" aria-labelledby="h-strengths">
