@@ -28,6 +28,8 @@ export const EFFORT_ORDER: Readonly<Record<Effort, number>> = {
 
 /** Visible si no hay condición o si el perfil cumple alguno de sus ids. */
 export function isVisible(question: Question, profile: Profile): boolean {
+  const hide = question.hideIf;
+  if (hide && (profile[hide.profile] ?? []).some((id) => hide.anyOf.includes(id))) return false;
   const condition = question.showIf;
   if (!condition) return true;
   const selected = profile[condition.profile];

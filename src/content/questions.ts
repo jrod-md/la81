@@ -10,7 +10,6 @@ const NO_SE: AnswerOption = {
   note: 'No pasa nada: averiguarlo ya es un buen primer paso.',
 };
 
-const SOLO_YO: AnswerOption = { id: 'na', label: 'Trabajo solo/a', level: 'na' };
 
 export const questions: Question[] = [
   // ───────────── Conoce tus datos ─────────────
@@ -60,15 +59,15 @@ export const questions: Question[] = [
   {
     id: 'inv-minimo',
     area: 'inventario',
-    prompt: 'Un cliente te pide un delivery por primera vez. ¿Qué datos le pides?',
+    prompt: 'Llega un cliente nuevo. Para atenderlo, ¿qué datos le pides?',
     help: 'Pedir solo lo necesario reduce el riesgo: lo que no guardas, no se puede filtrar.',
     options: [
-      { id: 'minimo', label: 'Nombre, teléfono y dirección de entrega', level: 'buena' },
+      { id: 'minimo', label: 'Solo lo que necesito para atenderlo o facturarle', level: 'buena' },
       {
         id: 'extra',
         label: 'Eso, más cédula o fecha de nacimiento por si acaso',
         level: 'mejorable',
-        note: 'La cédula no hace falta para entregar un pedido.',
+        note: 'Si no la necesitas para el servicio o la factura, la cédula sobra.',
       },
       { id: 'foto', label: 'Le pedimos foto de la cédula', level: 'atender' },
     ],
@@ -479,13 +478,13 @@ export const questions: Question[] = [
   {
     id: 'seg-usuarios',
     area: 'seguridad',
+    hideIf: { profile: 'tamano', anyOf: ['solo'] },
     prompt: '¿Cada persona tiene su propio usuario y contraseña en las computadoras y sistemas?',
     help: 'Compartir la misma clave impide saber quién hizo qué, y si una persona se va, la clave se va con ella.',
     options: [
       { id: 'propio', label: 'Sí, cada quien tiene el suyo', level: 'buena' },
       { id: 'compartido', label: 'Usamos un usuario compartido', level: 'mejorable' },
       { id: 'sin-clave', label: 'Algunos equipos no tienen contraseña', level: 'atender' },
-      SOLO_YO,
     ],
     refs: [
       { norma: 'Ley 81', articulo: '2.5' },
@@ -519,7 +518,7 @@ export const questions: Question[] = [
   {
     id: 'seg-respaldo',
     area: 'seguridad',
-    prompt: 'Si se daña la computadora o un virus secuestra tus archivos, ¿tienes una copia de tus datos?',
+    prompt: 'Si se daña la computadora o el celular, o un virus secuestra tus archivos, ¿tienes una copia de tus datos?',
     help: 'La ley pide garantizar la disponibilidad y la resiliencia de los datos, no solo su confidencialidad.',
     options: [
       { id: 'automatico', label: 'Sí, copia automática, separada y la hemos probado', level: 'buena' },
@@ -691,7 +690,7 @@ export const questions: Question[] = [
     id: 'inc-plan',
     area: 'incidentes',
     prompt:
-      'Un empleado te avisa que alguien entró al correo del negocio y descargó la lista de clientes. ¿Sabes qué hacer?',
+      'Te avisan que alguien entró al correo del negocio y descargó la lista de clientes. ¿Sabes qué hacer?',
     help: 'Actuar rápido limita el daño. La ley pide notificar y documentar las violaciones de seguridad.',
     options: [
       { id: 'pasos', label: 'Sí, tenemos pasos escritos y sabemos a quién llamar', level: 'buena' },
@@ -765,13 +764,13 @@ export const questions: Question[] = [
   {
     id: 'cul-confidencialidad',
     area: 'cultura',
+    hideIf: { profile: 'tamano', anyOf: ['solo'] },
     prompt: '¿Tus colaboradores firmaron un compromiso de confidencialidad que mencione los datos personales?',
     help: 'El deber de confidencialidad sigue vigente incluso después de que la persona deja de trabajar contigo.',
     options: [
       { id: 'si', label: 'Sí, todos', level: 'buena' },
       { id: 'algunos', label: 'Solo algunos, o es un acuerdo general sin mencionar datos', level: 'mejorable' },
       { id: 'no', label: 'No', level: 'atender' },
-      SOLO_YO,
     ],
     refs: [
       { norma: 'Ley 81', articulo: '2.7' },
@@ -787,13 +786,13 @@ export const questions: Question[] = [
   {
     id: 'cul-capacitacion',
     area: 'cultura',
+    hideIf: { profile: 'tamano', anyOf: ['solo'] },
     prompt: '¿Tu equipo ha recibido alguna charla o guía sobre cómo cuidar los datos de clientes?',
     help: 'La mayoría de los incidentes empiezan con un error humano: un enlace falso, una clave compartida, un archivo enviado a la persona equivocada.',
     options: [
       { id: 'si', label: 'Sí, y la repetimos cada cierto tiempo', level: 'buena' },
       { id: 'una-vez', label: 'Una vez, hace tiempo', level: 'mejorable' },
       { id: 'no', label: 'Nunca', level: 'mejorable' },
-      SOLO_YO,
     ],
     refs: [
       { norma: 'DE 285', articulo: '33.8' },

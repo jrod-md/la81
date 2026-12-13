@@ -817,6 +817,15 @@ ul {
   font-size: 1rem;
   line-height: 1.3;
 }
+/* El título es el botón: su zona táctil llega a 44 px sin mover el diseño. */
+.area__t .note__btn {
+  position: relative;
+}
+.area__t .note__btn::after {
+  content: '';
+  position: absolute;
+  inset: -0.75rem -0.25rem;
+}
 .area__place {
   font-size: 0.875rem;
   color: var(--ink-2);
@@ -878,7 +887,7 @@ ul {
     max-height: calc(100svh - 9rem);
   }
   .finale .display--results {
-    font-size: clamp(2.75rem, 4.4vw, 4.5rem);
+    font-size: clamp(2.5rem, 3.5vw, 4rem);
   }
 }
 
@@ -1736,19 +1745,11 @@ ul {
 }
 
 /* ── Reporte impreso (PDF, tamaño carta) ───────────── */
+/* El margen vive en dos capas: el de la hoja (@page) y el del propio reporte, que se repite en
+   cada página. Así el PDF respira aunque el diálogo de impresión esté en «Márgenes: ninguno». */
 @page {
   size: letter;
-  margin: 15mm 15mm 18mm;
-  @bottom-left {
-    content: 'La 81 · Autoevaluación orientativa, no es asesoría legal';
-    font: 7.5pt 'Hanken Grotesk Variable', sans-serif;
-    color: #6b6660;
-  }
-  @bottom-right {
-    content: 'Página ' counter(page) ' de ' counter(pages);
-    font: 7.5pt 'Hanken Grotesk Variable', sans-serif;
-    color: #6b6660;
-  }
+  margin: 7mm 7mm 9mm;
 }
 /* ── Cuarto: el dibujo ocupa la ventana y la pregunta flota abajo ── */
 .mast {
@@ -2908,7 +2909,21 @@ ul {
   }
   .report {
     display: block;
+    padding: 9mm 9mm 13mm;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
     color: var(--ink);
+  }
+  /* Pie en todas las páginas (los elementos fijos se repiten al imprimir). */
+  .rp-pie {
+    position: fixed;
+    left: 9mm;
+    right: 9mm;
+    bottom: 4mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: var(--ink-2);
   }
   .rp-head {
     display: flex;
@@ -2949,7 +2964,7 @@ ul {
   .rp-title {
     margin-top: 2mm;
     max-width: 178mm;
-    font: 400 24pt/1.02 var(--display);
+    font: 400 30pt/1 var(--display);
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
@@ -2963,15 +2978,18 @@ ul {
     font-size: 9pt;
     font-weight: 600;
   }
+  /* La lámina: el dibujo ocupa el ancho de la hoja, sobre papel apenas entonado. */
   .rp-fig {
-    margin: 4mm 0 0;
+    margin: 5mm 0 0;
     break-inside: avoid;
   }
   .rp-fig .plan {
     display: block;
     width: 100%;
-    height: 90mm;
+    height: 112mm;
     overflow: hidden;
+    background: oklch(0.955 0.012 85);
+    border-radius: 2mm;
   }
   .rp-fig figcaption {
     margin-top: 1.5mm;
@@ -2987,39 +3005,41 @@ ul {
     text-transform: uppercase;
     color: var(--ink);
   }
-  .rp-areas {
-    width: 100%;
+  /* Leyenda de la lámina: dos columnas, como la de un mapa. */
+  .rp-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8mm;
     margin-top: 4mm;
-    border-collapse: collapse;
-    font-size: 8.5pt;
+    border-top: 1pt solid var(--ink);
     break-inside: avoid;
   }
-  .rp-areas th {
-    padding: 0 2mm 1.5mm 0;
-    border-bottom: 1pt solid var(--ink);
-    text-align: left;
-    font-size: 6.5pt;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .rp-areas td {
-    padding: 1mm 2mm 1mm 0;
+  .rp-legend li {
+    display: grid;
+    grid-template-columns: 8mm 1fr auto;
+    align-items: center;
+    gap: 2mm;
+    padding: 2mm 0;
     border-bottom: 0.5pt solid var(--hair);
-    vertical-align: middle;
   }
-  .rp-areas th:first-child,
-  .rp-areas td:first-child {
-    width: 11mm;
+  .rp-legend__t {
+    display: grid;
+    font-size: 9pt;
+    line-height: 1.25;
   }
-  .rp-areas th:last-child,
-  .rp-areas td:last-child {
-    width: 22mm;
-    text-align: right;
-    padding-right: 0;
+  .rp-legend__t .rp-place {
+    font-size: 7.5pt;
   }
-  .rp-areas .lvl {
-    font-size: 8pt;
+  .rp-legend__s {
+    display: grid;
+    justify-items: end;
+    gap: 0.3mm;
+  }
+  .rp-legend .lvl {
+    font-size: 7.5pt;
+  }
+  .rp-legend .rp-num {
+    font-size: 7pt;
   }
   .rp-place {
     color: var(--ink-2);
@@ -3031,8 +3051,8 @@ ul {
   .rp-n {
     display: inline-grid;
     place-items: center;
-    width: 5.6mm;
-    height: 5.6mm;
+    width: 6.4mm;
+    height: 6.4mm;
     border-radius: 50%;
     border: 0.75pt dashed var(--ink);
     font: 400 9pt/1 var(--display);
@@ -3063,21 +3083,62 @@ ul {
     font-size: 8.5pt;
     color: var(--ink-2);
   }
+  .rp-h3 {
+    margin-top: 5mm;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    break-after: avoid;
+  }
   .rp-step {
     display: grid;
-    grid-template-columns: 11mm 1fr;
-    gap: 2mm;
+    grid-template-columns: 12mm 1fr 13mm;
+    gap: 3mm;
     padding: 3mm 0;
     border-bottom: 0.5pt solid var(--hair);
     break-inside: avoid;
   }
   .rp-step__n {
-    font: 400 14pt/1.1 var(--display);
+    font: 400 16pt/1 var(--display);
+    color: var(--s-mejorable-text);
+  }
+  .rp-step[data-s='atender'] .rp-step__n {
+    color: var(--s-atender);
   }
   .rp-step__rec {
     font-size: 9.5pt;
-    font-weight: 550;
-    max-width: 160mm;
+    font-weight: 600;
+    line-height: 1.4;
+    max-width: 140mm;
+  }
+  .rp-step--top {
+    padding: 4mm 0;
+  }
+  .rp-step--top .rp-step__n {
+    font-size: 24pt;
+  }
+  .rp-step--top .rp-step__rec {
+    font: 400 13pt/1.25 var(--display);
+  }
+  /* Casilla para marcar a mano cuando el punto quede resuelto. */
+  .rp-check {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 1mm;
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .rp-check i {
+    width: 6mm;
+    height: 6mm;
+    border: 1pt solid var(--ink);
+    border-radius: 1mm;
   }
   .rp-step__meta {
     display: flex;

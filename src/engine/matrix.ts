@@ -24,8 +24,10 @@ export function refText(ref: LegalRef): string {
 /** Texto de la condición showIf para la columna "Aplica a". Sin showIf devuelve 'Todos los negocios'. */
 export function appliesText(question: Question): string {
   const showIf = question.showIf;
-  if (!showIf) return 'Todos los negocios';
-  return `Perfil ${showIf.profile}: ${showIf.anyOf.join(', ')}`;
+  const hideIf = question.hideIf;
+  const salvo = hideIf ? ` (salvo perfil ${hideIf.profile}: ${hideIf.anyOf.join(', ')})` : '';
+  if (!showIf) return `Todos los negocios${salvo}`;
+  return `Perfil ${showIf.profile}: ${showIf.anyOf.join(', ')}${salvo}`;
 }
 
 export const MATRIX_HEADERS: readonly string[] = [

@@ -46,7 +46,7 @@ const place = (s: Scene, area: AreaId) => s.callouts.find((c) => c.area === area
 
 describe('featuresFromProfile', () => {
   it('sin respuestas de perfil devuelve el conjunto vacío', () => {
-    expect(featuresFromProfile({})).toEqual(NONE);
+    expect(featuresFromProfile({})).toEqual({ ...NONE, whatsapp: false });
   });
 
   it('traduce canales, herramientas y terceros a las piezas del dibujo', () => {

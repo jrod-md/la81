@@ -1,11 +1,14 @@
-import type { Area, ProfileQuestion } from '../engine/types';
+import type { Area, Profile, ProfileOption, ProfileQuestion } from '../engine/types';
+
+/** Negocios donde es normal guardar datos de salud o de menores. «Otro» los ve todos. */
+const CON_SALUD = ['farmacia', 'salon', 'oficina', 'escuela', 'organizacion', 'otro'];
+const CON_MENORES = ['escuela', 'farmacia', 'salon', 'organizacion', 'hospedaje', 'otro'];
 
 /** Preguntas iniciales: adaptan qué preguntas del cuestionario se muestran. */
 export const profileQuestions: ProfileQuestion[] = [
   {
     id: 'tipo',
     prompt: '¿Qué tipo de negocio tienes?',
-    help: 'Con esto dibujamos tu negocio. Elige el que más se parece.',
     multi: false,
     options: [
       { id: 'tienda', label: 'Comercio: tienda, minisúper, ferretería, ropa o repuestos' },
@@ -44,8 +47,8 @@ export const profileQuestions: ProfileQuestion[] = [
       { id: 'clientes', label: 'Clientes' },
       { id: 'empleados', label: 'Empleados o colaboradores' },
       { id: 'proveedores', label: 'Proveedores (personas naturales)' },
-      { id: 'pacientes', label: 'Pacientes o datos de salud' },
-      { id: 'menores', label: 'Menores de edad (estudiantes, niños)' },
+      { id: 'pacientes', label: 'Pacientes o datos de salud', showIf: { profile: 'tipo', anyOf: CON_SALUD } },
+      { id: 'menores', label: 'Menores de edad (estudiantes, niños)', showIf: { profile: 'tipo', anyOf: CON_MENORES } },
     ],
   },
   {
@@ -87,6 +90,24 @@ export const profileQuestions: ProfileQuestion[] = [
     ],
   },
 ];
+
+/** Opciones que se ofrecen con el perfil actual. */
+export function visibleOptions(pq: ProfileQuestion, profile: Profile): ProfileOption[] {
+  return pq.options.filter((o) => !o.showIf || (profile[o.showIf.profile] ?? []).some((v) => o.showIf!.anyOf.includes(v)));
+}
+
+/** Quita respuestas que ya no aplican (p. ej. «pacientes» si el negocio pasó a ser una ferretería). */
+export function pruneProfile(profile: Profile): Profile {
+  let next = profile;
+  for (const pq of profileQuestions) {
+    const sel = next[pq.id];
+    if (!sel) continue;
+    const ok = new Set(visibleOptions(pq, next).map((o) => o.id));
+    const kept = sel.filter((id) => ok.has(id));
+    if (kept.length !== sel.length) next = { ...next, [pq.id]: kept };
+  }
+  return next;
+}
 
 export const areas: Area[] = [
   { id: 'inventario', title: 'Conoce tus datos', summary: 'Qué datos guardas, para qué y por cuánto tiempo.' },

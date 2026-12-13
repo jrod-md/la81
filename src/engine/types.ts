@@ -65,6 +65,8 @@ export interface Question {
   effort: Effort;
   /** Si existe, la pregunta solo se muestra cuando se cumple. */
   showIf?: ProfileCondition;
+  /** Si existe, la pregunta se oculta cuando se cumple (p. ej. preguntas de equipo para quien trabaja solo). */
+  hideIf?: ProfileCondition;
   /** Pregunta del recorrido esencial. Las demás quedan para "profundizar" en su área. */
   core?: boolean;
 }
@@ -74,6 +76,8 @@ export interface ProfileOption {
   label: string;
   /** En preguntas multi: al elegirla se desmarcan las demás, y viceversa. */
   exclusive?: boolean;
+  /** Si existe, la opción solo se ofrece cuando se cumple (p. ej. pacientes solo en negocios donde tiene sentido). */
+  showIf?: ProfileCondition;
 }
 
 export interface ProfileQuestion {
