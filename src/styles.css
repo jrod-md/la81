@@ -1071,6 +1071,244 @@ ul {
     top: 1.5rem;
   }
 }
+/* Ficha técnica: un documento de verdad, que asoma de la carpeta hasta que lo abres. */
+.fichabox {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+.fichabox__info {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  align-content: start;
+  max-width: 34rem;
+}
+.fichabox__info .btn {
+  margin-top: 0.35rem;
+}
+.fichabox__hoja {
+  position: relative;
+  max-height: 30rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+.fichabox__hoja.is-open {
+  max-height: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.fichabox__more {
+  justify-self: start;
+}
+.ftec {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--d-paper);
+  border: 1px solid var(--ink);
+  box-shadow: 0 1px 0 var(--hair), 0 14px 30px -22px oklch(0.2 0.01 60 / 0.5);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.fi-head {
+  display: grid;
+  gap: 0.6rem;
+}
+.fi-kick,
+.fi-sub,
+.fi-dl dt,
+.fi-meta dt,
+.fi-tab th,
+.fi-reg th {
+  font: 700 0.6875rem/1.3 var(--body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.fi-kick {
+  color: var(--ink);
+}
+.fi-name {
+  font: 400 clamp(1.9rem, 4vw, 2.75rem) / 1 var(--display);
+  letter-spacing: -0.02em;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ink);
+}
+.fi-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.6rem 1.5rem;
+}
+.fi-meta dd {
+  overflow-wrap: anywhere;
+}
+.fi-fuente {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+.fi-sec {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hair);
+  min-width: 0;
+}
+.fi-sec__t {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font: 400 1.4rem/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+.fi-sec__n {
+  font-size: 0.8em;
+  color: var(--s-mejorable-text);
+}
+.fi-bases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.75rem;
+}
+.fi-base {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--hair);
+  background: var(--paper);
+}
+.fi-base__t {
+  font: 700 0.9375rem/1.3 var(--body);
+  margin-bottom: 0.5rem;
+}
+.fi-dl {
+  display: grid;
+  gap: 0.15rem;
+}
+.fi-dl dt {
+  margin-top: 0.45rem;
+}
+.fi-p,
+.fi-hint {
+  max-width: 70ch;
+}
+.fi-hint {
+  color: var(--ink-2);
+}
+.fi-sub {
+  margin-top: 0.4rem;
+}
+.fi-tab,
+.fi-reg {
+  width: 100%;
+  border-collapse: collapse;
+}
+.fi-tab th,
+.fi-reg th {
+  text-align: left;
+  padding: 0 0.6rem 0.35rem 0;
+  border-bottom: 1px solid var(--ink);
+}
+.fi-tab td {
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+.fi-tab__e {
+  white-space: nowrap;
+  font-weight: 650;
+}
+.fi-tab__e::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-2);
+}
+.fi-tab tr[data-s='buena'] .fi-tab__e::before {
+  background: var(--s-buena);
+  border-color: var(--s-buena);
+}
+.fi-tab tr[data-s='mejorable'] .fi-tab__e::before {
+  background: var(--s-mejorable);
+  border-color: var(--s-mejorable);
+}
+.fi-tab tr[data-s='atender'] .fi-tab__e::before {
+  border-color: var(--s-atender);
+}
+.fi-tab tr[data-s='atender'] .fi-tab__e {
+  color: var(--s-atender);
+}
+.fi-reg td {
+  height: 2.25rem;
+  border-bottom: 1px solid var(--hair);
+  border-right: 1px solid var(--hair);
+}
+.fi-reg td:last-child {
+  border-right: 0;
+}
+.fi-list {
+  list-style: disc;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+.fi-list--inline {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.25rem 1.5rem;
+}
+.fi-steps {
+  list-style: decimal;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 75ch;
+}
+.fi-steps li::marker {
+  font-weight: 700;
+}
+.fi-blank {
+  display: grid;
+  gap: 0.15rem;
+}
+.fi-blank__line {
+  display: block;
+  height: 1.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+.fi-blank__pista {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+.fi-firma {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+}
+@media (max-width: 30rem) {
+  .fi-tab thead th:nth-child(2),
+  .fi-tab td:nth-child(2) {
+    display: none;
+  }
+}
+@media (min-width: 72rem) {
+  .fichabox {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+  .fichabox__info {
+    grid-row: span 2;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .sign {
     rotate: none;
@@ -3272,5 +3510,91 @@ ul {
     font-size: 9pt;
     margin-top: 6mm;
     padding-top: 4mm;
+  }
+}
+
+/* Imprimir la ficha técnica: el documento entero, con su propio margen en cada hoja. */
+@media print {
+  body[data-print='mostrador'] .fichabox,
+  body[data-print='camaras'] .fichabox,
+  body[data-print='ficha'] .papeles__list,
+  body[data-print='ficha'] .fichabox__info,
+  body[data-print='ficha'] .fichabox__more {
+    display: none !important;
+  }
+  body[data-print='ficha'] .fichabox {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  body[data-print='ficha'] .fichabox__hoja {
+    max-height: none;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  body[data-print='ficha'] .ftec {
+    display: block;
+    padding: 9mm 9mm 11mm;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  body[data-print='ficha'] .ftec > * + * {
+    margin-top: 4mm;
+  }
+  body[data-print='ficha'] .fi-name {
+    font-size: 24pt;
+  }
+  body[data-print='ficha'] .fi-sec__t {
+    font-size: 14pt;
+  }
+  body[data-print='ficha'] .fi-sec .refs {
+    break-before: avoid;
+    font-size: 7.5pt;
+  }
+  body[data-print='ficha'] .fi-blank__line {
+    height: 5mm;
+  }
+  body[data-print='ficha'] .fi-sec {
+    break-inside: auto;
+  }
+  body[data-print='ficha'] .fi-sec__t,
+  body[data-print='ficha'] .fi-sub {
+    break-after: avoid;
+  }
+  body[data-print='ficha'] .fi-base,
+  body[data-print='ficha'] .fi-tab tr,
+  body[data-print='ficha'] .fi-reg,
+  body[data-print='ficha'] .fi-firma {
+    break-inside: avoid;
+  }
+  body[data-print='ficha'] .fi-bases {
+    grid-template-columns: 1fr 1fr;
+  }
+  body[data-print='ficha'] .fi-base {
+    background: none;
+    padding: 3mm 3.5mm;
+  }
+  body[data-print='ficha'] .fi-dl {
+    grid-template-columns: 24mm 1fr;
+    gap: 1.6mm 3mm;
+  }
+  body[data-print='ficha'] .fi-dl dt {
+    margin-top: 0;
+    font-size: 6.5pt;
+    letter-spacing: 0.08em;
+  }
+  body[data-print='ficha'] .fi-sec {
+    gap: 3mm;
+    padding-top: 4mm;
+  }
+  body[data-print='ficha'] .fi-reg td {
+    height: 7.5mm;
   }
 }

@@ -12,7 +12,8 @@ import {
   type PapelId,
 } from '../content/papeles';
 import { loadDatos, saveDatos } from '../engine/storage';
-import type { Profile } from '../engine/types';
+import type { Answers, Profile } from '../engine/types';
+import { Ficha } from './Ficha';
 import { RefList } from './parts';
 
 /** Un dato que el dueño aún no escribe: se ve resaltado para que note que falta. */
@@ -31,7 +32,7 @@ function Camara() {
 }
 
 /** Imprime solo un papel: el CSS de impresión mira el atributo del body. */
-function imprimir(id: PapelId) {
+function imprimir(id: PapelId | 'ficha') {
   document.body.dataset.print = id;
   const done = () => {
     delete document.body.dataset.print;
@@ -41,7 +42,7 @@ function imprimir(id: PapelId) {
   window.print();
 }
 
-export function Papeles({ profile }: { profile: Profile }) {
+export function Papeles({ profile, answers }: { profile: Profile; answers: Answers }) {
   const [d, setD] = useState<DatosNegocio>(() => loadDatos() ?? { nombre: '', contacto: '', para: '' });
   /** ok: copiado; manual: el navegador no dejó copiar, el texto queda seleccionado. */
   const [copia, setCopia] = useState<'' | 'ok' | 'manual'>('');
@@ -182,6 +183,8 @@ export function Papeles({ profile }: { profile: Profile }) {
         )}
         <RefList refs={[{ norma: 'DE 285', articulo: '14' }, { norma: 'DE 285', articulo: '16' }]} />
       </div>
+
+      <Ficha profile={profile} answers={answers} datos={d} onPrint={() => imprimir('ficha')} />
     </section>
   );
 }
