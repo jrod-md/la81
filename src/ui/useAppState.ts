@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { areas, profileQuestions } from '../content/profile';
+import { areas, profileQuestions, pruneProfile } from '../content/profile';
 import { questions } from '../content/questions';
 import { coreQuestions, deepQuestions, visibleQuestions } from '../engine/scoring';
 import { clearState, loadState, saveState } from '../engine/storage';
@@ -55,7 +55,7 @@ export function useAppState() {
   const saved = useMemo(() => loadState(), []);
   const savedStarted = !!saved && (Object.keys(saved.profile).length > 0 || Object.keys(saved.answers).length > 0);
   const [screen, setScreen] = useState<Screen>(() => initialScreen(savedStarted));
-  const [profile, setProfile] = useState<Profile>(saved?.profile ?? {});
+  const [profile, setProfile] = useState<Profile>(() => pruneProfile(saved?.profile ?? {}));
   const [answers, setAnswers] = useState<Answers>(saved?.answers ?? {});
   const [savedAt, setSavedAt] = useState<string | null>(saved?.updatedAt ?? null);
 
@@ -103,7 +103,7 @@ export function useAppState() {
   }, [profile, answers]);
 
   const setProfileAnswer = useCallback((id: string, values: string[]) => {
-    setProfile((p) => ({ ...p, [id]: values }));
+    setProfile((p) => pruneProfile({ ...p, [id]: values }));
   }, []);
 
   const setAnswer = useCallback((questionId: string, optionId: string) => {

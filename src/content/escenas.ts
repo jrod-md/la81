@@ -26,7 +26,7 @@ export const escenas: Record<string, Escena> = {
   'lic-marketing': {
     hora: '09:30',
     quien: 'Se acerca el Día de la Madre',
-    texto: 'Tienes lista la promoción y, en el celular, los números de todos tus clientes.',
+    texto: 'Tienes lista una promoción o invitación y, en el celular, los números de todos tus contactos.',
     tarea: 'Pedir permiso para promociones',
     opciones: {
       permiso: {
@@ -45,7 +45,7 @@ export const escenas: Record<string, Escena> = {
   },
   'lic-sensibles': {
     hora: '10:00',
-    quien: 'Un paciente nuevo',
+    quien: 'Alguien llena su ficha',
     texto: '«¿Aquí anoto mis enfermedades y los medicamentos que tomo?»',
     habla: true,
     tarea: 'Autorización para datos de salud',
@@ -148,27 +148,27 @@ export const escenas: Record<string, Escena> = {
   'seg-acceso': {
     hora: '13:30',
     quien: 'Hora del almuerzo',
-    texto: 'La computadora quedó encendida. Ahí están la lista de clientes y la planilla.',
+    texto: 'Te vas a almorzar. La lista de clientes queda abierta, sin nadie al lado.',
     tarea: 'Una clave por persona',
     opciones: {
       necesario: {
-        accion: 'Cada quien ve solo lo suyo',
+        accion: 'Solo la ve quien la necesita',
         efecto: 'Bien. Mientras menos personas ven un dato, menos puede salir mal.',
       },
       todos: {
-        accion: 'Todo el equipo puede verlo',
+        accion: 'La ve todo el que trabaja aquí',
         efecto: 'No hace falta que todos vean la planilla. Separa carpetas y permisos según el trabajo de cada quien.',
       },
       cualquiera: {
         accion: 'Cualquiera que pase la abre',
-        efecto: 'Una computadora sin clave deja todo a la vista. Pon una clave por persona hoy mismo.',
+        efecto: 'Sin clave, todo queda a la vista. Pon una clave por persona hoy mismo.',
       },
     },
   },
   'seg-respaldo': {
     hora: '14:45',
     quien: 'Se fue la luz',
-    texto: 'Volvió la corriente, pero la computadora no enciende.',
+    texto: 'Volvió la corriente, pero la computadora o el celular donde guardas todo no enciende.',
     tarea: 'Copia automática y probada',
     opciones: {
       automatico: {
@@ -188,7 +188,7 @@ export const escenas: Record<string, Escena> = {
   'ter-contrato': {
     hora: '15:30',
     quien: 'Un proveedor',
-    texto: '«Mándame la planilla y la lista de clientes para poder trabajar.»',
+    texto: '«Mándame la lista con los datos que necesito para trabajar.»',
     habla: true,
     tarea: 'Anexo de datos con proveedores',
     opciones: {
@@ -262,7 +262,6 @@ export const escenas: Record<string, Escena> = {
         accion: 'Nunca firmaron nada',
         efecto: 'La ley obliga a guardar secreto a quien ve datos. Déjalo por escrito con un compromiso breve.',
       },
-      na: { accion: 'Trabajo solo' },
     },
   },
 };

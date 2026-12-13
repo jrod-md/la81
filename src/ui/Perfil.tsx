@@ -1,5 +1,5 @@
 import type { CSSProperties, FormEvent } from 'react';
-import { profileQuestions } from '../content/profile';
+import { profileQuestions, visibleOptions } from '../content/profile';
 import { Drawing } from '../drawing/Drawing';
 import type { Scene } from '../drawing/scene';
 import type { AppState } from './useAppState';
@@ -15,6 +15,7 @@ export function Perfil({ app, step, scene }: { app: AppState; step: number; scen
   const pq = profileQuestions[safeStep];
   if (!pq) return null;
 
+  const options = visibleOptions(pq, app.profile);
   const selected = app.profile[pq.id] ?? [];
   const canContinue = pq.multi || selected.length > 0;
   const isLast = safeStep === total - 1;
@@ -79,8 +80,8 @@ export function Perfil({ app, step, scene }: { app: AppState; step: number; scen
               </ScreenTitle>
             </legend>
             <p className="sheet__hint">{pq.multi ? 'Marca todas las que apliquen.' : (pq.help ?? 'Elige una.')}</p>
-            <div className={`fichas${pq.options.length > 7 ? ' fichas--muchas' : ''}`} style={{ '--n': Math.min(pq.options.length, 7) } as CSSProperties}>
-              {pq.options.map((o) => {
+            <div className={`fichas${options.length > 7 ? ' fichas--muchas' : ''}`} style={{ '--n': Math.min(options.length, 7) } as CSSProperties}>
+              {options.map((o) => {
                 const checked = selected.includes(o.id);
                 const [t, sub] = fichaTexto(pq.id, o.id, o.label);
                 return (

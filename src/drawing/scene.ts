@@ -36,6 +36,8 @@ export interface SceneFeatures {
   archivero: boolean;
   computadora: boolean;
   celular: boolean;
+  /** Si el celular es por WhatsApp; sin dato se asume que sí. */
+  whatsapp?: boolean;
   camaras: boolean;
   biometria: boolean;
   nube: boolean;
@@ -91,6 +93,7 @@ export function featuresFromProfile(profile: Profile): SceneFeatures {
     archivero: has('canales', 'papel') || has('herramientas', 'archivo'),
     computadora: has('herramientas', 'excel') || has('herramientas', 'sistema'),
     celular: has('canales', 'whatsapp') || has('herramientas', 'celular'),
+    whatsapp: has('canales', 'whatsapp'),
     camaras: has('canales', 'camaras'),
     biometria: has('canales', 'biometria'),
     nube: has('herramientas', 'nube'),
@@ -912,12 +915,14 @@ function compose(ft: SceneFeatures): Scene {
 
   // Ancla de cada área según lo que existe en el negocio
   const pick = (...keys: AnchorKey[]): AnchorKey => keys.find((k) => A[k]) ?? 'caja';
+  const licitud = pick('celular', 'libreta');
   const keyFor: Record<AreaId, AnchorKey> = {
     inventario: pick('archivero', 'papeles'),
-    licitud: pick('celular', 'libreta'),
+    licitud,
     transparencia: 'aviso',
     derechos: 'cliente',
-    seguridad: pick('monitor', 'celular', 'caja'),
+    // Sin computadora, la seguridad va a la caja para no repetir el lugar de «Permiso y base legal».
+    seguridad: pick('monitor', ...(['celular', 'caja'] as AnchorKey[]).filter((k) => k !== licitud)),
     terceros: pick('nube', 'contador', 'ti', 'marketing', 'delivery', 'router'),
     incidentes: 'entrada',
     cultura: 'equipo',
@@ -932,7 +937,14 @@ function compose(ft: SceneFeatures): Scene {
     const bubble = { x: anchor.x + off.x, y: anchor.y + off.y };
     grow(bubble.x - 22, bubble.y - 22);
     grow(bubble.x + 22, bubble.y + 22);
-    const place = key === 'equipo' && ft.equipo >= 2 ? 'Tu equipo' : (places[key] ?? PLACE[key]);
+    const named = places[key] ?? PLACE[key];
+    // Sin WhatsApp marcado, el celular no se llama «el WhatsApp de…».
+    const place =
+      key === 'equipo' && ft.equipo >= 2
+        ? 'Tu equipo'
+        : key === 'celular' && ft.whatsapp === false && named.includes('WhatsApp')
+          ? 'El celular del negocio'
+          : named;
     return { area, n: i + 1, anchor, bubble, place };
   });
 

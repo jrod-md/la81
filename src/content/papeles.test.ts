@@ -71,3 +71,13 @@ describe('datos del negocio en el dispositivo', () => {
     expect(loadDatos(s)).toEqual({ nombre: '', contacto: 'x', para: '' });
   });
 });
+
+describe('papel principal según cómo llegan los datos', () => {
+  it('con fichas en papel es el letrero del mostrador', () => {
+    expect(papelesPara({ canales: ['papel'] })[0]?.titulo).toBe('Letrero para el mostrador');
+  });
+  it('solo en línea es un aviso corto para compartir', () => {
+    expect(papelesPara({ tipo: ['casa'], canales: ['web'] })[0]?.titulo).toBe('Aviso corto de privacidad');
+    expect(papelesPara({ tipo: ['casa'], canales: [] })[0]?.titulo).toBe('Aviso corto de privacidad');
+  });
+});

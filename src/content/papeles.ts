@@ -75,6 +75,11 @@ const MOSTRADOR: Papel = {
   titulo: 'Letrero para el mostrador',
   uso: 'Pégalo donde pides datos: caja, recepción o junto a las fichas.',
 };
+const AVISO_CORTO: Papel = {
+  id: 'mostrador',
+  titulo: 'Aviso corto de privacidad',
+  uso: 'Guárdalo como PDF y compártelo, o ponlo junto al formulario donde pides datos.',
+};
 const CAMARAS: Papel = {
   id: 'camaras',
   titulo: 'Letrero de cámaras',
@@ -89,7 +94,9 @@ const WHATSAPP: Papel = {
 /** Qué papeles le sirven a este negocio, en orden. El del mostrador va siempre. */
 export function papelesPara(profile: Profile): Papel[] {
   const canales = profile.canales ?? [];
-  const out = [MOSTRADOR];
+  // Un negocio en línea sin fichas no tiene mostrador: el aviso corto se comparte como imagen o PDF.
+  const enPersona = canales.includes('papel') || profile.tipo?.[0] !== 'casa';
+  const out = [enPersona ? MOSTRADOR : AVISO_CORTO];
   if (canales.includes('camaras')) out.push(CAMARAS);
   if (canales.includes('whatsapp')) out.push(WHATSAPP);
   return out;

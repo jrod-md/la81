@@ -23,10 +23,14 @@ const FILE_NAME = 'la81-matriz-de-controles.csv';
 
 /** Condición de perfil en palabras: a qué negocios se les hace la pregunta. */
 function appliesTo(q: Question): string {
-  if (!q.showIf) return 'Todos los negocios';
-  const pq = profileQuestions.find((p) => p.id === q.showIf?.profile);
-  const labels = pq?.options.filter((o) => q.showIf?.anyOf.includes(o.id)).map((o) => o.label) ?? [];
-  return `Solo si en «${pq?.prompt ?? ''}» se marcó: ${labels.join('; ')}`;
+  const words = (c: NonNullable<Question['showIf']>) => {
+    const pq = profileQuestions.find((p) => p.id === c.profile);
+    const labels = pq?.options.filter((o) => c.anyOf.includes(o.id)).map((o) => o.label) ?? [];
+    return `en «${pq?.prompt ?? ''}» se marcó: ${labels.join('; ')}`;
+  };
+  const salvo = q.hideIf ? `, salvo si ${words(q.hideIf)}` : '';
+  if (!q.showIf) return `Todos los negocios${salvo}`;
+  return `Solo si ${words(q.showIf)}${salvo}`;
 }
 
 function download(rows: MatrixRow[]) {
