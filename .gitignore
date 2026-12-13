@@ -8,3 +8,10 @@ dist/
 
 # Gambarino (licencia ITF FFL): se descarga al compilar, no se redistribuye
 public/fonts/
+
+# Notas internas de diseño y producto (solo locales)
+DESIGN.md
+PRODUCT.md
+
+# Material para LinkedIn (solo local)
+linkedin/

@@ -1,67 +1,96 @@
 # La 81
 
-**Autoevaluación de protección de datos para PyMEs · Ley 81 de 2019, Panamá**
+**Autoevaluación gratuita de protección de datos para pequeños negocios en Panamá, basada en la Ley 81 de 2019 y su reglamento.**
 
-Herramienta web gratuita para que dueños de micro y pequeñas empresas, sin conocimientos técnicos ni legales, vean de forma visual cómo manejan los datos personales de sus clientes y empleados. Como resultado obtienen un plan de acción priorizado, con el artículo de la ley que respalda cada recomendación.
+[la81.pages.dev](https://la81.pages.dev) · Sin registro · Las respuestas no salen del dispositivo
 
-> **Estado:** en desarrollo. Ya existen el contenido (banco de preguntas), el motor de puntaje y el guardado local, todos con tests. La interfaz está en construcción.
+![Una situación del recorrido: un cliente pide ver sus datos y el dueño elige qué haría](docs/capturas/01-recorrido.jpg)
 
-## Por qué
+## El problema
 
-La Ley 81 de 2019 y su reglamento (Decreto Ejecutivo 285 de 2021) aplican a cualquier negocio que guarde datos personales: una lista de clientes en Excel, la planilla, las fotos de cédulas en WhatsApp. La mayoría de las PyMEs no puede pagar una consultoría o una auditoría para saber dónde está parada. La 81 busca cerrar esa brecha con una autoevaluación clara y sin tecnicismos.
+La Ley 81 de 2019 y el Decreto Ejecutivo 285 de 2021 aplican a cualquier negocio que guarde datos de personas: la lista de clientes en Excel, la planilla, las fotos de cédulas en WhatsApp, las cámaras de la entrada. Para una fonda, un salón o una ferretería, saber si cumple suele requerir una consultoría que no puede pagar. Lo normal es que no lo revise nadie.
 
-## Principios
-
-- **Privacidad desde el diseño.** Todo corre en el navegador: las respuestas nunca salen del dispositivo y no hay backend ni analítica sobre ellas.
-- **Cada recomendación cita su fuente.** Ninguna pregunta existe sin una referencia a la Ley 81, al DE 285 o a la guía oficial de la ANTAI. Un test lo verifica.
-- **Orientar, no asustar.** Los resultados usan tres niveles: *Buena práctica*, *Puedes mejorar esto* y *Te recomendamos atender esto pronto*. Nunca dicen "seguro" ni "inseguro".
-- **Adaptado al negocio.** Un perfil inicial corto muestra solo las preguntas que aplican: datos de salud, menores, cámaras, tienda en línea, proveedores, nube.
+La 81 hace esa primera revisión. No la plantea como un cuestionario legal, sino como un día de trabajo en el propio negocio, y al final entrega un plan concreto y los documentos para empezar.
 
 ## Cómo funciona
 
-1. **Perfil:** tamaño del negocio, de quiénes guarda datos, por dónde le llegan, dónde los guarda y quién más los maneja.
-2. **Cuestionario:** 39 situaciones en 8 áreas: conoce tus datos, permiso y base legal, avisar con claridad, derechos de las personas, seguridad del día a día, proveedores y nube, incidentes, y equipo.
-3. **Resultados:** puntaje por área (ponderado por importancia), fortalezas y un plan de acción ordenado por urgencia, importancia y esfuerzo.
-4. **Reporte:** exportable a PDF desde el navegador.
+**1. El perfil.** Seis preguntas cortas: qué tipo de negocio es, cuántas personas trabajan, de quiénes guarda datos, por dónde le llegan, dónde los guarda y quién más los maneja. Con eso se dibuja el lugar (hay 14 tipos de negocio) y se descartan las preguntas que no aplican. Una ferretería no ve preguntas sobre pacientes, y quien trabaja solo no ve preguntas sobre su equipo.
 
-## Stack
+![Selección del tipo de negocio, con el lugar dibujado detrás](docs/capturas/02-perfil.jpg)
 
-- Vite + React + TypeScript (modo estricto)
-- Vitest
-- Sitio estático (destino: Cloudflare Pages)
+**2. El recorrido.** Cada pregunta es una situación del día: un cliente que pide ver sus datos, una promoción del Día de la Madre, un apagón. La respuesta recibe uno de tres niveles (buena práctica, puede mejorar, atender pronto), con una explicación breve y el artículo que la respalda.
 
-## Estructura
+**3. El resultado.** El negocio queda marcado área por área sobre el mismo dibujo, con un plan ordenado por urgencia y esfuerzo: primero lo más importante, y dentro de cada nivel, lo que se resuelve más rápido.
 
-```
-src/
-  content/   Banco de preguntas, perfil y áreas (con referencias legales)
-  engine/    Funciones puras: visibilidad, puntaje, prioridades, guardado local
-docs/
-  fuentes/   Textos oficiales: Ley 81, DE 285, guía ANTAI (PDF + texto extraído)
-PRODUCT.md   Decisiones de producto: público, alcance, tono, privacidad
-```
+![Resultado: el negocio marcado por áreas y el resumen de hallazgos](docs/capturas/03-resultados.jpg)
 
-## Desarrollo
+**4. Lo que se lleva.** Un reporte en PDF para imprimir y marcar, y papeles listos para usar con el nombre y el contacto del negocio:
 
-```bash
-npm install
-npm run dev        # servidor local
-npm test           # tests
-npm run typecheck  # chequeo de tipos
-npm run build      # build de producción
-```
+- un letrero para el mostrador y otro para las cámaras;
+- un mensaje de bienvenida para WhatsApp;
+- la **ficha técnica** que pide el DE 285 (art. 33), llenada con las respuestas: bases de datos, medidas de seguridad, proveedores, qué hacer si alguien pide sus datos y qué hacer ante un incidente.
 
-Requiere Node.js 22 o superior.
+![Letreros listos para imprimir, armados con los datos del negocio](docs/capturas/04-papeles.jpg)
+
+![Ficha técnica generada a partir de las respuestas](docs/capturas/05-ficha-tecnica.jpg)
+
+![Reporte en PDF: portada con el mapa del negocio y plan de acción con casillas](docs/capturas/06-reporte-pdf.jpg)
+
+## Criterio de evaluación
+
+Detrás del recorrido hay una matriz de **39 controles**, publicada en la página de [Metodología](https://la81.pages.dev/#metodologia) y descargable en CSV. Cada control indica:
+
+- **Fuente legal:** el artículo de la Ley 81, del DE 285 o de la guía de la ANTAI que lo sustenta. Ninguna pregunta existe sin fuente, y una prueba automática lo verifica.
+- **Exigencia:** si la norma lo pide de forma expresa, si se deriva de un deber general (como el de seguridad) o si es una medida voluntaria.
+- **Criticidad y peso:** las obligaciones centrales pesan más en el resultado que las buenas prácticas complementarias.
+- **Referencias a otros marcos:** dónde tratan un tema parecido ISO/IEC 27001:2022, ISO/IEC 27701:2019 y el NIST Privacy Framework 1.0. Son orientativas: no expresan equivalencia ni conformidad.
+
+La metodología también declara lo que queda **fuera del alcance** (portabilidad, decisiones automatizadas, evaluaciones de impacto, autorregulación y entidades públicas) y por qué.
+
+![Matriz de controles con fuente legal, exigencia y criticidad](docs/capturas/07-matriz-de-controles.jpg)
+
+## Privacidad
+
+Una herramienta que pregunta cómo maneja un negocio los datos personales no debería recolectarlos. Todo corre en el navegador: no hay servidor, cuentas ni analítica, y las respuestas se guardan solo en el dispositivo de quien las da. Quien quiera borrarlas puede hacerlo desde la misma página.
+
+## Pensado para el teléfono
+
+La mayoría de los dueños de pequeños negocios lo va a abrir desde el celular. El recorrido completo, el resultado y los papeles funcionan en pantallas de 375 px, con botones de al menos 44 px.
+
+<p align="center"><img src="docs/capturas/08-telefono.jpg" alt="Una pregunta y el resultado en el teléfono" width="560"></p>
+
+## Calidad
+
+- 182 pruebas automáticas. Además del puntaje y del guardado, cubren la coherencia del contenido: que cada pregunta cite su fuente y que ninguna de las 56 combinaciones de tipo de negocio y tamaño muestre situaciones contradictorias.
+- Cada pull request pasa por integración continua (tipos, pruebas y build) antes de unirse a `main`. Cloudflare Pages publica `main`.
+- Revisión visual en teléfono y computadora, y del PDF impreso con distintos márgenes.
+
+## Límites
+
+- Es una **autoevaluación orientativa**. No es asesoría legal ni una auditoría, y no certifica el cumplimiento de la ley.
+- El contenido sigue los textos oficiales, pero no ha sido revisado por un abogado ni probado todavía con dueños de negocios reales.
+- Las condiciones de licitud que sugiere la ficha técnica son las habituales para cada grupo de personas. Cada negocio debe confirmar la suya.
 
 ## Fuentes
 
-- Ley 81 de 26 de marzo de 2019, sobre Protección de Datos Personales (G.O. 28743-A).
-- Decreto Ejecutivo 285 de 28 de mayo de 2021, que la reglamenta (G.O. 29296-A).
-- ANTAI, *Guía para cumplir la normativa sobre protección de datos personales: sector privado* (junio 2023).
+En [`docs/fuentes/`](docs/fuentes) están los textos oficiales usados, con una versión en texto plano para búsqueda:
 
-## Aviso
+- Ley 81 de 26 de marzo de 2019, sobre Protección de Datos Personales (Gaceta Oficial 28743-A).
+- Decreto Ejecutivo 285 de 28 de mayo de 2021, que la reglamenta (Gaceta Oficial 29296-A).
+- ANTAI, *Guía para cumplir la normativa sobre protección de datos personales: «Protegiendo los datos personales»*, sector privado (junio de 2023).
 
-La 81 es una **autoevaluación orientativa**. No es asesoría legal ni una auditoría, y no certifica el cumplimiento de la ley. Para casos concretos, consulta a un abogado o a un profesional de seguridad.
+## Desarrollo
+
+React, TypeScript (modo estricto) y Vite. Pruebas con Vitest. Sitio estático, sin backend.
+
+```bash
+npm install
+npm run dev      # servidor local
+npm test         # pruebas
+npm run build    # tipos y build de producción
+```
+
+Requiere Node.js 22 o superior. La tipografía Gambarino se descarga al compilar y no se redistribuye en el repositorio.
 
 ## Licencia
 
